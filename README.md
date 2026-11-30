@@ -38,6 +38,12 @@ Each one is a script, so it costs few tokens and does the same thing every time.
 | [`jev`](skills/jev/SKILL.md) | Sends a multiple-choice or yes/no decision to Jev, a cheap decision model from TypeSafe. The agent takes the pick when Jev is sure, and decides itself when Jev is not. Needs a TypeSafe key. |
 | [`local-secrets`](skills/local-secrets/SKILL.md) | Keeps secrets in one gitignored file per environment, such as `.env.development` and `.env.production`, that you fill in by hand. The agent adds each key with the steps to get it, opens the file in VS Code at that line, and never sees the values. No more "paste your key here" commands. |
 
+### Design skills
+
+| Skill | What it does |
+|---|---|
+| [`multi-designer-design`](skills/multi-designer-design/SKILL.md) | Designs a site or page in three stages. Writes a brief with marketing skills, sends it to three non-Claude designers at once (Google Stitch, Higgsfield, Replicate), then has a neutral reviewer pick the best parts for one combined mockup and a build spec. Quotes every cost first, and never invents prices or stats. |
+
 The SDLC skills share one script, [`skills/implement/scripts/sdlc.sh`](skills/implement/scripts/sdlc.sh).
 It saves and gates blind verdicts, checks test-case hashes, makes base-branch checkouts
 for red runs, prints resume status, and builds self-review packets.
@@ -203,7 +209,7 @@ claude plugin list
 
 You want `agent-sdlc@cjm-skills-marketplace` marked enabled.
 
-Then type `/agent-sdlc:` and look for fourteen skills.
+Then type `/agent-sdlc:` and look for sixteen skills.
 
 **Give it a minute.** A newly installed plugin registers after a rescan, not
 immediately, and the installer's "Restart to apply changes" overstates it. A call made
@@ -261,7 +267,7 @@ That symlinks each skill into `~/.claude/skills/`. Edit the repo, the skill chan
 reinstall and no restart — a new or edited skill registers after a short rescan. The
 first call right after a change can still say "Unknown skill"; wait and try again.
 
-You should see fourteen lines, each ending `OK`. The commands are then the plain
+You should see seventeen lines, each ending `OK`. The commands are then the plain
 `/implement`, `/research-ticket` and so on, with no `agent-sdlc:` prefix.
 
 Edits are live at once here, with no version bump. The version only matters for people
